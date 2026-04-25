@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Predictor</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:#fff;text-align:center}
+.container{margin-top:50px}
+input,button{padding:10px;margin:10px;border-radius:8px;border:none}
+button{background:#22c55e;color:#000;font-weight:bold}
+.hidden{display:none}
+.fade{animation:fadeIn 2s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body><div id="welcome" class="container fade">
+<h1>✨ Prime Predictor ✨</h1>
+<p>Loading...</p>
+</div><div id="login" class="container hidden">
+<h2>Enter Access Key</h2>
+<input type="password" id="key" placeholder="Enter key">
+<br>
+<button onclick="checkKey()">Login</button>
+<p id="error" style="color:red"></p>
+</div><div id="app" class="container hidden">
+<h2>Prediction Panel</h2>
+<p>Enter last 10 results (comma separated)</p>
+<input type="text" id="results" placeholder="e.g. 1,0,3,9,5">
+<br>
+<button onclick="predict()">Predict</button>
+<h3 id="output"></h3>
+</div><script>
+setTimeout(()=>{
+ document.getElementById('welcome').classList.add('hidden');
+ document.getElementById('login').classList.remove('hidden');
+},2000);
+
+function checkKey(){
+ let key=document.getElementById('key').value;
+ if(key==='usservip556'){
+ document.getElementById('login').classList.add('hidden');
+ document.getElementById('app').classList.remove('hidden');
+ }else{
+ document.getElementById('error').innerText='Invalid Key';
+ }
+}
+
+function predict(){
+ let input=document.getElementById('results').value;
+ let arr=input.split(',').map(Number);
+
+ if(arr.length<5){
+ document.getElementById('output').innerText='Enter at least 5 results';
+ return;
+ }
+
+ let big=0, small=0;
+ arr.forEach(n=>{
+ if(n>=5) big++; else small++;
+ });
+
+ let prediction = big>small ? 'SMALL' : 'BIG';
+
+ let numbers;
+ if(prediction==='BIG'){
+ numbers=[6,8];
+ }else{
+ numbers=[1,2];
+ }
+
+ document.getElementById('output').innerText =
+ `Prediction: ${prediction}\nTry Numbers: ${numbers.join(', ')}`;
+}
+</script></body>
+</html>
